@@ -8,7 +8,6 @@ const S    = window.SITE || {};
 const $    = (s, r = document) => r.querySelector(s);
 const $$   = (s, r = document) => [...r.querySelectorAll(s)];
 const RM   = matchMedia('(prefers-reduced-motion: reduce)');
-const FINE = matchMedia('(hover:hover) and (pointer:fine)');
 const raf  = requestAnimationFrame;
 
 /* ---------- 0. 설정값 주입 ---------- */
@@ -322,28 +321,6 @@ function gallery() {
   }
 }
 
-/* ---------- 10. 커서 ---------- */
-function cursor() {
-  if (!FINE.matches || RM.matches) return;
-  const dot = document.createElement('div'); dot.className = 'cur';
-  const txt = document.createElement('div'); txt.className = 'cur__t';
-  document.body.append(dot, txt);
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; dot.classList.add('on'); }, { passive: true });
-  addEventListener('mouseleave', () => dot.classList.remove('on'));
-  (function loop() {
-    cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-    dot.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
-    txt.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
-    raf(loop);
-  })();
-  document.addEventListener('mouseover', e => {
-    const t = e.target.closest('[data-cursor]');
-    if (t) { dot.classList.add('big'); txt.textContent = t.dataset.cursor; txt.classList.add('on'); }
-    else { dot.classList.remove('big'); txt.classList.remove('on'); }
-  });
-}
-
 /* ---------- 11. 네이버 지도 ---------- */
 function map() {
   const box = $('#naverMap');
@@ -381,7 +358,7 @@ function map() {
 
 /* ---------- 12. 부트 ---------- */
 const boot = () => {
-  hydrate(); loader(); curtain(); header(); accordion(); strip(); gallery(); cursor(); map();
+  hydrate(); loader(); curtain(); header(); accordion(); strip(); gallery(); map();
   splitLines(); reveal(); parallax();
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
