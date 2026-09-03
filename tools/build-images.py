@@ -19,6 +19,7 @@ WIDTHS = [480, 900, 1500, 2200]
 
 NV = "_originals/naver"
 IG = "_originals/instagram"
+KK = "_originals/kakao"
 
 # (웹이름, 원본 경로, 대체 텍스트)
 M = [
@@ -42,7 +43,7 @@ M = [
     ("bedroom-double",     f"{NV}/nv22.jpg", "더블·싱글 침대 침실"),
     ("kitchen-dining",     f"{NV}/nv12.jpg", "주방과 다이닝 테이블"),
     ("bath",               f"{NV}/nv09.jpg", "욕실"),
-    ("firepit-night",      f"{NV}/nv24.jpg", "밤의 불멍 화로"),
+    ("firepit-night",      f"{KK}/kk06-firepit-night.jpeg", "밤의 불멍 화로"),
     ("firepit-day",        f"{NV}/nv10.jpg", "야외 화로대와 캠핑 의자"),
     ("deck-sofa",          f"{NV}/nv07.jpg", "야외 데크의 라탄 소파"),
     ("night-lawn",         f"{NV}/nv11.jpg", "조명이 켜진 밤의 잔디 마당"),
@@ -52,7 +53,7 @@ M = [
     ("amenity-welcome",    f"{IG}/08_0519.jpg", "웰컴 기프트"),
     ("detail-kitchen",     f"{IG}/04_0810.jpg", "주방 안내"),
     ("detail-powder",      f"{IG}/05_powder.jpg", "파우더존"),
-    ("detail-bath",        f"{IG}/06_bath.jpg", "욕실 어메니티"),
+    ("detail-bath",        f"{KK}/kk11-bath-vanity.webp", "욕실 파우더존의 백라이트 거울과 세면대"),
 ]
 
 os.makedirs(OUT, exist_ok=True)
